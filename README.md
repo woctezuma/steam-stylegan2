@@ -21,6 +21,24 @@ For a more thorough analysis of the trained model:
 -   Run [`Ganspace_colab_for_steam.ipynb`][Ganspace_colab_for_steam] to specifically use GANSpace for discovery,
 [![Open In Colab][colab-badge]][Ganspace_colab_for_steam]
 
+## Troubleshooting
+
+-   **No GPU detected**: Enable GPU runtime in Colab via *Runtime > Change runtime type > Hardware accelerator > GPU*.
+-   **Out of memory**: The model is trained with config `e` to fit Google Colab's memory constraints. If you still hit OOM, reduce `--total-kimg` or use a smaller batch size.
+-   **Training takes too long**: A full training run takes ~6.5 days on one GPU. For a quick smoke test, reduce `--total-kimg` to e.g. `100` (a few minutes).
+-   **Dependencies broke after an update**: Install pinned versions with `pip install -r requirements.txt`.
+-   **Notebooks fail CI**: Run `python -c "import nbformat; nbformat.validate(nbformat.read('StyleGAN2_training.ipynb', as_version=4))"` locally to check notebook validity.
+
+## Shared utilities
+
+Common helpers (GPU check, repo cloning, Google Drive mounting, image utilities) are available in [`utils.py`](utils.py). In Colab, clone this repository and import:
+
+```python
+!git clone https://github.com/woctezuma/steam-stylegan2.git
+%cd steam-stylegan2/
+from utils import check_gpu, mount_google_drive, clone_stylegan2_fork
+```
+
 ## Data
 
 The dataset consists of 14,035 Steam banners with RGB channels and resized from 300x450 to 256x256 resolution.
