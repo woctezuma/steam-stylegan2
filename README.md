@@ -18,7 +18,7 @@ For a more thorough analysis of the trained model:
 [![Open In Colab][colab-badge]][StyleGAN2_metrics]
 -   Run [`StyleGAN2_latent_discovery.ipynb`][StyleGAN2_latent_discovery] to discover meaningful latent directions,
 [![Open In Colab][colab-badge]][StyleGAN2_latent_discovery]
--   Run [`Ganspace_colab_for_steam.ipynb`][Ganspace_colab_for_steam] to specifically use GANSpace for discovery,
+-   Run [`Ganspace_colab_for_steam.ipynb`][Ganspace_colab_for_steam] to specifically use GANSpace for discovery (this notebook lives on the [`ganspace` branch](https://github.com/woctezuma/steam-stylegan2/tree/ganspace)),
 [![Open In Colab][colab-badge]][Ganspace_colab_for_steam]
 
 ## Troubleshooting
@@ -31,7 +31,7 @@ For a more thorough analysis of the trained model:
 
 ## Shared utilities
 
-Common helpers (GPU check, repo cloning, Google Drive mounting, image utilities) are available in [`utils.py`](utils.py). In Colab, clone this repository and import:
+Common helpers (GPU check, repo cloning, Google Drive mounting, image utilities) are available in [`utils.py`](utils.py). The notebooks clone this repository and import these helpers automatically. To use them yourself in Colab, clone this repository and import:
 
 ```python
 !git clone https://github.com/woctezuma/steam-stylegan2.git
