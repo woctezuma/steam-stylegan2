@@ -33,6 +33,11 @@ jobs:
               print(f'OK: {nb_path}')
           "
 
+      - name: Check shared utilities module
+        run: |
+          python -m py_compile utils.py
+          python -c "import utils; print('OK: utils.py imports cleanly')"
+
       - name: Check notebook execution (smoke test)
         run: |
           python -c "
