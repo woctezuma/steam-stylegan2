@@ -1,4 +1,3 @@
-import os
 import subprocess
 
 
@@ -10,15 +9,15 @@ def check_gpu():
 
 
 def setup_tensorflow_1x():
+    from IPython import get_ipython
     get_ipython().run_line_magic('tensorflow_version', '1.x')
 
 
 def clone_stylegan2_repo(repo_url='https://github.com/NVlabs/stylegan2.git', branch=None, dest='/content/stylegan2'):
-    os.chdir('/content/')
     subprocess.run(['rm', '-rf', dest])
-    subprocess.run(['git', 'clone', repo_url])
+    subprocess.run(['git', 'clone', repo_url, dest], check=True)
     if branch:
-        subprocess.run(['git', '-C', dest, 'checkout', branch])
+        subprocess.run(['git', '-C', dest, 'checkout', branch], check=True)
     return dest
 
 
@@ -41,27 +40,27 @@ def install_colab_transfer():
     subprocess.run(['pip', 'install', 'Google-Colab-Transfer'], check=True)
 
 
-def copy_folder_from_drive(folder_name, colab_path, drive_path, source_drive=True):
+def copy_folder_from_drive(folder_name, colab_path, drive_path, source_drive=True, subfolder=''):
     import colab_transfer
     if source_drive:
-        colab_transfer.copy_folder(folder_name, source=drive_path, destination=colab_path)
+        colab_transfer.copy_folder(folder_name, source=drive_path + subfolder, destination=colab_path + subfolder)
     else:
-        colab_transfer.copy_folder(folder_name, source=colab_path, destination=drive_path)
+        colab_transfer.copy_folder(folder_name, source=colab_path + subfolder, destination=drive_path + subfolder)
 
 
-def copy_file_from_drive(file_name, subfolder, colab_path, drive_path):
+def copy_file_from_drive(file_name, colab_path, drive_path, source_subfolder='', destination_subfolder=''):
     import colab_transfer
     colab_transfer.copy_file(
         file_name=file_name,
-        source=drive_path + subfolder,
-        destination=colab_path,
+        source=drive_path + source_subfolder,
+        destination=colab_path + destination_subfolder,
     )
 
 
 def concatenate_images(image_1, image_2):
     import PIL.Image
-    w1, h1 = image_1.shape[0:2]
-    w2, h2 = image_2.shape[0:2]
+    h1, w1 = image_1.shape[0:2]
+    h2, w2 = image_2.shape[0:2]
     assert h1 == h2, f'Image heights differ: {h1} vs {h2}'
     canvas = PIL.Image.new('RGBA', (w1 + w2, h1), 'white')
     canvas.paste(PIL.Image.fromarray(image_1), (0, 0))
@@ -73,7 +72,7 @@ def unzip_dataset(zip_name='256x256.zip', dest='/content/'):
     subprocess.run(['unzip', '-o', zip_name, '-d', dest], check=True)
 
 
-def prepare_dataset_tool(src_dir, dst_dir):
+def prepare_dataset_tool(tfrecord_dir, image_dir):
     subprocess.run([
-        'python', 'stylegan2/dataset_tool.py', 'create_from_images', src_dir, dst_dir
+        'python', '/content/stylegan2/dataset_tool.py', 'create_from_images', tfrecord_dir, image_dir
     ], check=True)
