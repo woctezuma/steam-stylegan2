@@ -1,4 +1,4 @@
-tensorflow==1.15.5
+tensorflow==2.12.1
 numpy==1.18.5
 Pillow==13.0.0
 imageio==2.9.0
