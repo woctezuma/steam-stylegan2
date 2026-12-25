@@ -6,7 +6,7 @@ IPython==8.10.0
 ninja==1.10.2
 Google-Colab-Transfer==0.1.5
 torch==2.13.0
-requests==2.27.1
+requests==2.33.0
 click==8.0.4
 scipy==1.7.3
 tqdm==4.66.3
